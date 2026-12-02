@@ -18,8 +18,6 @@ Desktop.ini
 *.tmp
 
 # Optional: uncomment to exclude large model weights or datasets from Git
-# *.h5
-# *.tflite
-# *.coco/
-# First_n_Second_DataSet/
-# finetune_v2_sample20/
+# models/*.h5
+# models/*.tflite
+# datasets/

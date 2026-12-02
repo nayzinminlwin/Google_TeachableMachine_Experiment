@@ -4,19 +4,28 @@ This report documents the iterative training, dataset scaling, and batch evaluat
 
 ---
 
-## 1. Experiment Overview & Dataset Progression
+## 1. Repository Structure
+
+* `datasets/primary_source/` — Combined same-source dataset (`Plastics/`, `Metal/`, `Paper/`, each with `train/`, `valid/`, `test/`).
+* `datasets/secondary_source/` — Additional different-source datasets (`Plastics.coco/`, `Metal.coco/`, `Paper.coco/`).
+* `models/` — Exported Teachable Machine Keras models (`keras_model.h5`, `2_keras_model.h5`, `3_keras_model.h5`) and `labels.txt`.
+* `results/` — Training validation screenshots (`results/training_matrices/`) and raw evaluation logs (`results/testing_metrics.txt`).
+
+---
+
+## 2. Experiment Overview & Dataset Progression
 
 | Model Version | Dataset Scope | Plastics (Train+Valid) | Metal (Train+Valid) | Paper (Train+Valid) | Total Uploaded | Held-out Test Images |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Model 1** | Original single-source dataset (`*.coco`) | 90 | 89 | 89 | 268 | 32 |
-| **Model 2** | Original + same-source expansion (`First_n_Second_DataSet`) | 180 | 135 | 135 | 450 | 50 |
-| **Model 3** | All combined sources (`First_n_Second_DataSet` + `*_DataTuning.coco`) | 271 | 226 | 198 | 695 | 105 |
+| **Model 1** | Initial same-source subset (`datasets/primary_source` v1) | 90 | 89 | 89 | 268 | 32 |
+| **Model 2** | Full same-source dataset (`datasets/primary_source`) | 180 | 135 | 135 | 450 | 50 |
+| **Model 3** | All combined sources (`datasets/primary_source` + `datasets/secondary_source`) | 271 | 226 | 198 | 695 | 105 |
 
 > **Note:** Google Teachable Machine automatically holds out **15%** of uploaded samples per class for its internal validation metrics, and trains on the remaining **85%**. All `test` splits were kept strictly separate and evaluated locally using `batch_test.py`.
 
 ---
 
-## 2. Cross-Model Performance Comparison
+## 3. Cross-Model Performance Comparison
 
 | Metric | Model 1 (32 test) | Model 2 (50 test) | Model 3 (105 test) |
 | :--- | :---: | :---: | :---: |
@@ -27,7 +36,7 @@ This report documents the iterative training, dataset scaling, and batch evaluat
 
 ---
 
-## 3. Model 1 — Baseline (Single-Source Dataset)
+## 4. Model 1 — Baseline (Initial Same-Source Subset)
 
 ### Training Dataset
 * **Plastics:** 90 images
@@ -42,9 +51,9 @@ This report documents the iterative training, dataset scaling, and batch evaluat
 | **Metal** | 0.86 | 14 |
 | **Paper** | 0.86 | 14 |
 
-![Model 1 Training Accuracy](Model_TrainingMatrices/Model1_Training_Accuracy.png)
+![Model 1 Training Accuracy](results/training_matrices/Model1_Training_Accuracy.png)
 
-![Model 1 Training Confusion Matrix](Model_TrainingMatrices/Model1_Training_ConfusionMatrix.png)
+![Model 1 Training Confusion Matrix](results/training_matrices/Model1_Training_ConfusionMatrix.png)
 
 ### Held-Out Batch Testing Results (32 Images)
 
@@ -65,7 +74,7 @@ This report documents the iterative training, dataset scaling, and batch evaluat
 
 ---
 
-## 4. Model 2 — Same-Source Dataset Expansion (`First_n_Second_DataSet`)
+## 5. Model 2 — Full Same-Source Dataset (`datasets/primary_source`)
 
 ### Training Dataset
 * **Plastics:** 180 images
@@ -80,9 +89,9 @@ This report documents the iterative training, dataset scaling, and batch evaluat
 | **Metal** | 0.95 | 21 |
 | **Paper** | 1.00 | 21 |
 
-![Model 2 Training Accuracy](Model_TrainingMatrices/Model2_Training_Accuracy.png)
+![Model 2 Training Accuracy](results/training_matrices/Model2_Training_Accuracy.png)
 
-![Model 2 Training Confusion Matrix](Model_TrainingMatrices/Model2_Training_ConfusionMatrix.png)
+![Model 2 Training Confusion Matrix](results/training_matrices/Model2_Training_ConfusionMatrix.png)
 
 ### Held-Out Batch Testing Results (50 Images)
 
@@ -103,7 +112,7 @@ This report documents the iterative training, dataset scaling, and batch evaluat
 
 ---
 
-## 5. Model 3 — Combined Multi-Source Dataset (`First_n_Second_DataSet` + `*_DataTuning.coco`)
+## 6. Model 3 — Combined Multi-Source Dataset (`datasets/primary_source` + `datasets/secondary_source`)
 
 ### Training Dataset
 * **Plastics:** 271 images
@@ -118,9 +127,9 @@ This report documents the iterative training, dataset scaling, and batch evaluat
 | **Metal** | 0.79 | 34 |
 | **Paper** | 0.97 | 30 |
 
-![Model 3 Training Accuracy](Model_TrainingMatrices/Model3_Training_Accuracy.png)
+![Model 3 Training Accuracy](results/training_matrices/Model3_Training_Accuracy.png)
 
-![Model 3 Training Confusion Matrix](Model_TrainingMatrices/Model3_Training_ConfusionMatrix.png)
+![Model 3 Training Confusion Matrix](results/training_matrices/Model3_Training_ConfusionMatrix.png)
 
 ### Held-Out Batch Testing Results (105 Images)
 
@@ -141,28 +150,28 @@ This report documents the iterative training, dataset scaling, and batch evaluat
 
 ---
 
-## 6. Key Observations & Takeaways
+## 7. Key Observations & Takeaways
 
 1. **Consistent Scaling Within the Same Source (Model 1 → Model 2):**
-   Doubling the dataset from the same source raised overall held-out test accuracy from **90.62%** to **92.00%**, with **Paper** reaching **100.00% (15/15)** and **Plastics** reaching **95.00% (19/20)**.
+   Doubling the dataset from `datasets/primary_source` raised overall held-out test accuracy from **90.62%** to **92.00%**, with **Paper** reaching **100.00% (15/15)** and **Plastics** reaching **95.00% (19/20)**.
 2. **Multi-Source Generalization (Model 3):**
-   Combining all available sources (`First_n_Second_DataSet` + `*_DataTuning.coco`) expanded the test evaluation to **105 images** across different backgrounds and lighting conditions. Model 3 maintained **91.43% (96/105)** overall accuracy, improved **Metal** from **80.00%** (Model 2) to **87.50%**, and achieved **96.15% (50/52)** on **Paper**.
+   Combining `datasets/primary_source` and `datasets/secondary_source` expanded the test evaluation to **105 images** across different backgrounds and lighting conditions. Model 3 maintained **91.43% (96/105)** overall accuracy, improved **Metal** from **80.00%** (Model 2) to **87.50%**, and achieved **96.15% (50/52)** on **Paper**.
 3. **Remaining Error Pattern:**
    The most frequent confusion across all three models is between **Plastics** and **Metal** (reflective surfaces and lighting highlights), which accounts for 4 of the 9 misses in Model 3.
 
 ---
 
-## 7. Reproducing the Batch Evaluation
+## 8. Reproducing the Batch Evaluation
 
-All held-out test evaluations in this report were generated using `batch_test.py`:
+All held-out test evaluations in this report can be reproduced using `batch_test.py`:
 
 ```powershell
-# Evaluate Model 3 on the full combined test suite (105 images)
+# Evaluate Model 3 on the combined test suite (105 images)
 .\.venv\Scripts\python.exe batch_test.py
 
-# Evaluate Model 2 on the First_n_Second_DataSet test suite (50 images)
-.\.venv\Scripts\python.exe batch_test.py --model-name 2_keras_model.h5 --suite first_n_second
+# Evaluate Model 3 on primary and secondary suites separately
+.\.venv\Scripts\python.exe batch_test.py --suite all
 
-# Evaluate Model 1 on the original test suite (32 images)
-.\.venv\Scripts\python.exe batch_test.py --model-name keras_model.h5 --suite original
+# Evaluate Model 2 on the primary_source test suite (50 images)
+.\.venv\Scripts\python.exe batch_test.py --model-name 2_keras_model.h5 --suite primary
 ```

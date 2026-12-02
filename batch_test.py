@@ -22,33 +22,28 @@ except ImportError:
 BASE_DIR = Path(__file__).resolve().parent
 
 DATASET_SUITES: dict[str, dict[str, list[Path]]] = {
-    "original": {
-        "Plastics": [BASE_DIR / "Plastics.coco" / "test"],
-        "Metal": [BASE_DIR / "Metals.coco" / "test"],
-        "Paper": [BASE_DIR / "Papers.coco" / "test"],
+    "primary": {
+        "Plastics": [BASE_DIR / "datasets" / "primary_source" / "Plastics" / "test"],
+        "Metal": [BASE_DIR / "datasets" / "primary_source" / "Metal" / "test"],
+        "Paper": [BASE_DIR / "datasets" / "primary_source" / "Paper" / "test"],
     },
-    "tuning": {
-        "Plastics": [BASE_DIR / "Plastic_DataTuning.coco" / "test"],
-        "Metal": [BASE_DIR / "Metal_DataTuning.coco" / "test"],
-        "Paper": [BASE_DIR / "Paper_DataTuning.coco" / "test"],
-    },
-    "first_n_second": {
-        "Plastics": [BASE_DIR / "First_n_Second_DataSet" / "Plastics" / "test"],
-        "Metal": [BASE_DIR / "First_n_Second_DataSet" / "Metal" / "test"],
-        "Paper": [BASE_DIR / "First_n_Second_DataSet" / "Paper" / "test"],
+    "secondary": {
+        "Plastics": [BASE_DIR / "datasets" / "secondary_source" / "Plastics.coco" / "test"],
+        "Metal": [BASE_DIR / "datasets" / "secondary_source" / "Metal.coco" / "test"],
+        "Paper": [BASE_DIR / "datasets" / "secondary_source" / "Paper.coco" / "test"],
     },
     "combined": {
         "Plastics": [
-            BASE_DIR / "First_n_Second_DataSet" / "Plastics" / "test",
-            BASE_DIR / "Plastic_DataTuning.coco" / "test",
+            BASE_DIR / "datasets" / "primary_source" / "Plastics" / "test",
+            BASE_DIR / "datasets" / "secondary_source" / "Plastics.coco" / "test",
         ],
         "Metal": [
-            BASE_DIR / "First_n_Second_DataSet" / "Metal" / "test",
-            BASE_DIR / "Metal_DataTuning.coco" / "test",
+            BASE_DIR / "datasets" / "primary_source" / "Metal" / "test",
+            BASE_DIR / "datasets" / "secondary_source" / "Metal.coco" / "test",
         ],
         "Paper": [
-            BASE_DIR / "First_n_Second_DataSet" / "Paper" / "test",
-            BASE_DIR / "Paper_DataTuning.coco" / "test",
+            BASE_DIR / "datasets" / "primary_source" / "Paper" / "test",
+            BASE_DIR / "datasets" / "secondary_source" / "Paper.coco" / "test",
         ],
     },
 }
@@ -174,8 +169,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Batch-test an exported Teachable Machine Keras model.")
     parser.add_argument(
         "--model-dir",
-        default="converted_keras",
-        help="Folder containing the .h5 model and labels.txt (default: converted_keras)",
+        default="models",
+        help="Folder containing the .h5 model and labels.txt (default: models)",
     )
     parser.add_argument(
         "--model-name",
@@ -184,7 +179,7 @@ def main() -> None:
     )
     parser.add_argument(
         "--suite",
-        choices=["original", "tuning", "first_n_second", "combined", "all"],
+        choices=["primary", "secondary", "combined", "all"],
         default="combined",
         help="Which test set to evaluate (default: combined)",
     )
@@ -204,7 +199,7 @@ def main() -> None:
     print(f"Loaded model: {model_path}")
 
     suites_to_run = (
-        ["first_n_second", "tuning"] if args.suite == "all" else [args.suite]
+        ["primary", "secondary"] if args.suite == "all" else [args.suite]
     )
     grand_correct = 0
     grand_total = 0
