@@ -1,0 +1,58 @@
+First Training
+--------------
+Plastic : 90 images
+Metal   : 89 images
+Paper   : 89 images
+
+=== Testing Summary ===
+  Plastics  : 9/10 (90.00%)
+  Metal     : 10/11 (90.91%)
+  Paper     : 10/11 (90.91%)
+  Overall   : 29/32 (90.62%)
+
+=== Testing Confusion Matrix (rows=true, cols=predicted) ===
+True \ Pred   Plastics     Metal     Paper
+Plastics             9         1         0
+Metal                0        10         1
+Paper                1         0        10
+
+
+========================================================================================
+
+Second Training
+----------------
+Plastic : 180 images
+Metal   : 135 images
+Paper   : 135 images
+
+=== Testing Summary ===
+  Plastics  : 19/20 (95.00%)
+  Metal     : 12/15 (80.00%)
+  Paper     : 15/15 (100.00%)
+  Overall   : 46/50 (92.00%)
+
+=== Testing Confusion Matrix (rows=true, cols=predicted) ===
+True \ Pred   Plastics     Metal     Paper
+Plastics            19         1         0
+Metal                2        12         1
+Paper                0         0        15
+
+========================================================================================
+
+Third Training
+----------------
+Plastic : 271 images
+Metal   : 226 images
+Paper   : 198 images
+
+=== Testing Summary ===
+  Plastics  : 25/29 (86.21%)
+  Metal     : 21/24 (87.50%)
+  Paper     : 50/52 (96.15%)
+  Overall   : 96/105 (91.43%)
+
+=== Testing Confusion Matrix (rows=true, cols=predicted) ===
+True \ Pred   Plastics     Metal     Paper
+Plastics            25         3         1
+Metal                1        21         2
+Paper                1         1        50

@@ -1,0 +1,25 @@
+# Python virtual environment & caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+
+# Logs & temporary files
+*.log
+*.tmp
+
+# Optional: uncomment to exclude large model weights or datasets from Git
+# *.h5
+# *.tflite
+# *.coco/
+# First_n_Second_DataSet/
+# finetune_v2_sample20/
