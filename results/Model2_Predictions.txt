@@ -1,0 +1,16 @@
+Image	File Name					Actual class	Predicted	Confidence	Correct / Incorrect
+1	plastic124_jpg.rf.52Lwon9kHmQJDiZjs1xr.jpg	Plastic		Plastic		99.99%		Correct
+2	plastic137_jpg.rf.isD7jcXHapeLtFruylpM.jpg	Plastic		Plastic		100.00%		Correct
+3	plastic140_jpg.rf.Tz0gy9BSxlJcMQWlal0H.jpg	Plastic		Plastic		98.71%		Correct
+4	plastic143_jpg.rf.Od92BcndmRQWS4rGqNGf.jpg	Plastic		Plastic		99.03%		Correct
+5	plastic159_jpg.rf.9gmBiI3bNrprvU2zxDUU.jpg	Plastic		Plastic		100.00%		Correct
+6	paper115_jpg.rf.ssChn7w4UvxI2Phs6hSr.jpg	Paper		Paper		100.00%		Correct
+7	paper11_jpg.rf.HfaUZfmgrRWZZGDJajV2.jpg		Paper		Paper		99.98%		Correct
+8	paper169_jpg.rf.ina83fRY11h39CtieUSI.jpg	Paper		Paper		100.00%		Correct
+9	paper207_jpg.rf.CUMkTRLUJP5btkbfyvPk.jpg	Paper		Paper		99.35%		Correct
+10	paper221_jpg.rf.zaW5TyoWxfQvsWjh3Jzw.jpg	Paper		Paper		100.00%		Correct
+11	metal109_jpg.rf.WhyCQvdGayyjO3ZAzAqX.jpg	Metal		Metal		100.00%		Correct
+12	metal112_jpg.rf.SW4HEbiEL7yRddwTQbRP.jpg	Metal		Paper		65.14%		Incorrect
+13	metal117_jpg.rf.3jdb5TO1u9yrVJdK87E9.jpg	Metal		Metal		95.70%		Correct
+14	metal125_jpg.rf.FWxpUBKRU63QBuo4Y2Qh.jpg	Metal		Metal		99.95%		Correct
+15	metal130_jpg.rf.eoNdlxi9GLqDccOZpmRz.jpg	Metal		Metal		99.97%		Correct
